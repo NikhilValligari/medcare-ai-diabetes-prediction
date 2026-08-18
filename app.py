@@ -48,7 +48,7 @@ logo = Image.open("assets/logo.png")
 # LOAD MACHINE LEARNING MODEL
 # =====================================================
 
-model = pickle.load(open("best_diabetes_model.pkl", "rb"))
+model = pickle.load(open("best_diabetes_model_deploy.pkl", "rb"))
 
 # =====================================================
 # LOAD DATASET FOR ANALYTICS
