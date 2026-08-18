@@ -48,7 +48,17 @@ logo = Image.open("assets/logo.png")
 # LOAD MACHINE LEARNING MODEL
 # =====================================================
 
-model = pickle.load(open("best_diabetes_model_deploy.pkl", "rb"))
+class CompatibleUnpickler(pickle.Unpickler):
+    def find_class(self, module, name):
+        if module == "_loss":
+            module = "sklearn._loss._loss"
+        elif module.startswith("_loss."):
+            module = "sklearn." + module
+        return super().find_class(module, name)
+
+
+with open("best_diabetes_model_deploy.pkl", "rb") as model_file:
+    model = CompatibleUnpickler(model_file).load()
 
 # =====================================================
 # LOAD DATASET FOR ANALYTICS
