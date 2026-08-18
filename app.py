@@ -8,6 +8,7 @@ import io
 import time
 
 from datetime import datetime
+from zoneinfo import ZoneInfo
 
 import plotly.graph_objects as go
 
@@ -2369,10 +2370,12 @@ if predict:
     # PATIENT DETAILS
     # =====================================================
 
-    patient_id = f"MCAI-{datetime.now().strftime('%Y%m%d')}-{random.randint(10000,99999)}"
+    report_datetime = datetime.now(ZoneInfo("Asia/Kolkata"))
 
-    report_date = datetime.now().strftime("%d %B %Y")
-    report_time = datetime.now().strftime("%I:%M %p")
+    patient_id = f"MCAI-{report_datetime.strftime('%Y%m%d')}-{random.randint(10000,99999)}"
+
+    report_date = report_datetime.strftime("%d %B %Y")
+    report_time = report_datetime.strftime("%I:%M %p")
     # =====================================================
     # PATIENT DATA FOR REPORT & HISTORY
     # =====================================================
